@@ -1,0 +1,538 @@
+{
+  "suite": "demo-clasificador",
+  "timestamp": "20261201-191326",
+  "results": [
+    {
+      "case_id": "saludo-01",
+      "prompt_id": "v1-corto",
+      "model_id": "mock-bueno",
+      "output": "Hola, ¿cómo estás? ¡Bienvenido!",
+      "score": 1.0,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "passed": true,
+          "score": 1.0,
+          "details": "patrón /(?i)hola/ encontrado",
+          "weight": 1.0
+        }
+      ],
+      "latency_s": 0.0,
+      "tokens_in": 10,
+      "tokens_out": 7,
+      "cost_usd": 0.0,
+      "cached": false
+    },
+    {
+      "case_id": "exact-01",
+      "prompt_id": "v1-corto",
+      "model_id": "mock-bueno",
+      "output": "4",
+      "score": 1.0,
+      "passed": true,
+      "checks": [
+        {
+          "type": "exact",
+          "passed": true,
+          "score": 1.0,
+          "details": "coincidencia exacta",
+          "weight": 1.0
+        }
+      ],
+      "latency_s": 0.0,
+      "tokens_in": 12,
+      "tokens_out": 1,
+      "cost_usd": 0.0,
+      "cached": false
+    },
+    {
+      "case_id": "parecido-01",
+      "prompt_id": "v1-corto",
+      "model_id": "mock-bueno",
+      "output": "El gato descansa en el sofá.",
+      "score": 1.0,
+      "passed": true,
+      "checks": [
+        {
+          "type": "semantic",
+          "passed": true,
+          "score": 1.0,
+          "details": "similitud=1.000 (método=blended, umbral=0.4)",
+          "weight": 1.0
+        }
+      ],
+      "latency_s": 0.0,
+      "tokens_in": 17,
+      "tokens_out": 7,
+      "cost_usd": 0.0,
+      "cached": false
+    },
+    {
+      "case_id": "tono-01",
+      "prompt_id": "v1-corto",
+      "model_id": "mock-bueno",
+      "output": "Hola, ¡bienvenido! Gracias por tu visita, es un placer ayudarte.",
+      "score": 1.0,
+      "passed": true,
+      "checks": [
+        {
+          "type": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "details": "score=1.000 (umbral=0.6) notas={'cordialidad': 5.0, 'brevedad': 5.0} | RuleJudge por keywords (offline)",
+          "weight": 1.0
+        }
+      ],
+      "latency_s": 0.0,
+      "tokens_in": 20,
+      "tokens_out": 16,
+      "cost_usd": 0.0,
+      "cached": false
+    },
+    {
+      "case_id": "saludo-01",
+      "prompt_id": "v1-corto",
+      "model_id": "mock-malo",
+      "output": "Hi there, how can I help?",
+      "score": 0.0,
+      "passed": false,
+      "checks": [
+        {
+          "type": "regex",
+          "passed": false,
+          "score": 0.0,
+          "details": "patrón /(?i)hola/ no encontrado",
+          "weight": 1.0
+        }
+      ],
+      "latency_s": 0.0,
+      "tokens_in": 10,
+      "tokens_out": 6,
+      "cost_usd": 0.0,
+      "cached": false
+    },
+    {
+      "case_id": "exact-01",
+      "prompt_id": "v1-corto",
+      "model_id": "mock-malo",
+      "output": "cuatro",
+      "score": 0.0,
+      "passed": false,
+      "checks": [
+        {
+          "type": "exact",
+          "passed": false,
+          "score": 0.0,
+          "details": "esperado '4', obtenido 'cuatro'",
+          "weight": 1.0
+        }
+      ],
+      "latency_s": 0.0,
+      "tokens_in": 12,
+      "tokens_out": 1,
+      "cost_usd": 0.0,
+      "cached": false
+    },
+    {
+      "case_id": "parecido-01",
+      "prompt_id": "v1-corto",
+      "model_id": "mock-malo",
+      "output": "Los perros ladran en el parque.",
+      "score": 0.2874,
+      "passed": false,
+      "checks": [
+        {
+          "type": "semantic",
+          "passed": false,
+          "score": 0.2874,
+          "details": "similitud=0.287 (método=blended, umbral=0.4)",
+          "weight": 1.0
+        }
+      ],
+      "latency_s": 0.0,
+      "tokens_in": 17,
+      "tokens_out": 7,
+      "cost_usd": 0.0,
+      "cached": false
+    },
+    {
+      "case_id": "tono-01",
+      "prompt_id": "v1-corto",
+      "model_id": "mock-malo",
+      "output": "ok.",
+      "score": 0.25,
+      "passed": false,
+      "checks": [
+        {
+          "type": "llm_judge",
+          "passed": false,
+          "score": 0.25,
+          "details": "score=0.250 (umbral=0.6) notas={'cordialidad': 2.0, 'brevedad': 2.0} | RuleJudge por keywords (offline)",
+          "weight": 1.0
+        }
+      ],
+      "latency_s": 0.0,
+      "tokens_in": 20,
+      "tokens_out": 1,
+      "cost_usd": 0.0,
+      "cached": false
+    },
+    {
+      "case_id": "saludo-01",
+      "prompt_id": "v2-cordial",
+      "model_id": "mock-bueno",
+      "output": "Hola, ¿cómo estás? ¡Bienvenido!",
+      "score": 1.0,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "passed": true,
+          "score": 1.0,
+          "details": "patrón /(?i)hola/ encontrado",
+          "weight": 1.0
+        }
+      ],
+      "latency_s": 0.0,
+      "tokens_in": 46,
+      "tokens_out": 7,
+      "cost_usd": 0.0,
+      "cached": false
+    },
+    {
+      "case_id": "exact-01",
+      "prompt_id": "v2-cordial",
+      "model_id": "mock-bueno",
+      "output": "4",
+      "score": 1.0,
+      "passed": true,
+      "checks": [
+        {
+          "type": "exact",
+          "passed": true,
+          "score": 1.0,
+          "details": "coincidencia exacta",
+          "weight": 1.0
+        }
+      ],
+      "latency_s": 0.0,
+      "tokens_in": 47,
+      "tokens_out": 1,
+      "cost_usd": 0.0,
+      "cached": false
+    },
+    {
+      "case_id": "parecido-01",
+      "prompt_id": "v2-cordial",
+      "model_id": "mock-bueno",
+      "output": "El gato descansa en el sofá.",
+      "score": 1.0,
+      "passed": true,
+      "checks": [
+        {
+          "type": "semantic",
+          "passed": true,
+          "score": 1.0,
+          "details": "similitud=1.000 (método=blended, umbral=0.4)",
+          "weight": 1.0
+        }
+      ],
+      "latency_s": 0.0,
+      "tokens_in": 53,
+      "tokens_out": 7,
+      "cost_usd": 0.0,
+      "cached": false
+    },
+    {
+      "case_id": "tono-01",
+      "prompt_id": "v2-cordial",
+      "model_id": "mock-bueno",
+      "output": "Hola, ¡bienvenido! Gracias por tu visita, es un placer ayudarte.",
+      "score": 1.0,
+      "passed": true,
+      "checks": [
+        {
+          "type": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "details": "score=1.000 (umbral=0.6) notas={'cordialidad': 5.0, 'brevedad': 5.0} | RuleJudge por keywords (offline)",
+          "weight": 1.0
+        }
+      ],
+      "latency_s": 0.0,
+      "tokens_in": 56,
+      "tokens_out": 16,
+      "cost_usd": 0.0,
+      "cached": false
+    },
+    {
+      "case_id": "saludo-01",
+      "prompt_id": "v2-cordial",
+      "model_id": "mock-malo",
+      "output": "Hi there, how can I help?",
+      "score": 0.0,
+      "passed": false,
+      "checks": [
+        {
+          "type": "regex",
+          "passed": false,
+          "score": 0.0,
+          "details": "patrón /(?i)hola/ no encontrado",
+          "weight": 1.0
+        }
+      ],
+      "latency_s": 0.0,
+      "tokens_in": 46,
+      "tokens_out": 6,
+      "cost_usd": 0.0,
+      "cached": false
+    },
+    {
+      "case_id": "exact-01",
+      "prompt_id": "v2-cordial",
+      "model_id": "mock-malo",
+      "output": "cuatro",
+      "score": 0.0,
+      "passed": false,
+      "checks": [
+        {
+          "type": "exact",
+          "passed": false,
+          "score": 0.0,
+          "details": "esperado '4', obtenido 'cuatro'",
+          "weight": 1.0
+        }
+      ],
+      "latency_s": 0.0,
+      "tokens_in": 47,
+      "tokens_out": 1,
+      "cost_usd": 0.0,
+      "cached": false
+    },
+    {
+      "case_id": "parecido-01",
+      "prompt_id": "v2-cordial",
+      "model_id": "mock-malo",
+      "output": "Los perros ladran en el parque.",
+      "score": 0.2874,
+      "passed": false,
+      "checks": [
+        {
+          "type": "semantic",
+          "passed": false,
+          "score": 0.2874,
+          "details": "similitud=0.287 (método=blended, umbral=0.4)",
+          "weight": 1.0
+        }
+      ],
+      "latency_s": 0.0,
+      "tokens_in": 53,
+      "tokens_out": 7,
+      "cost_usd": 0.0,
+      "cached": false
+    },
+    {
+      "case_id": "tono-01",
+      "prompt_id": "v2-cordial",
+      "model_id": "mock-malo",
+      "output": "ok.",
+      "score": 0.25,
+      "passed": false,
+      "checks": [
+        {
+          "type": "llm_judge",
+          "passed": false,
+          "score": 0.25,
+          "details": "score=0.250 (umbral=0.6) notas={'cordialidad': 2.0, 'brevedad': 2.0} | RuleJudge por keywords (offline)",
+          "weight": 1.0
+        }
+      ],
+      "latency_s": 0.0,
+      "tokens_in": 56,
+      "tokens_out": 1,
+      "cost_usd": 0.0,
+      "cached": false
+    },
+    {
+      "case_id": "saludo-01",
+      "prompt_id": "v3-roto",
+      "model_id": "mock-bueno",
+      "output": "ok.",
+      "score": 0.0,
+      "passed": false,
+      "checks": [
+        {
+          "type": "regex",
+          "passed": false,
+          "score": 0.0,
+          "details": "patrón /(?i)hola/ no encontrado",
+          "weight": 1.0
+        }
+      ],
+      "latency_s": 0.0,
+      "tokens_in": 20,
+      "tokens_out": 1,
+      "cost_usd": 0.0,
+      "cached": false
+    },
+    {
+      "case_id": "exact-01",
+      "prompt_id": "v3-roto",
+      "model_id": "mock-bueno",
+      "output": "ok.",
+      "score": 0.0,
+      "passed": false,
+      "checks": [
+        {
+          "type": "exact",
+          "passed": false,
+          "score": 0.0,
+          "details": "esperado '4', obtenido 'ok.'",
+          "weight": 1.0
+        }
+      ],
+      "latency_s": 0.0,
+      "tokens_in": 21,
+      "tokens_out": 1,
+      "cost_usd": 0.0,
+      "cached": false
+    },
+    {
+      "case_id": "parecido-01",
+      "prompt_id": "v3-roto",
+      "model_id": "mock-bueno",
+      "output": "ok.",
+      "score": 0.0387,
+      "passed": false,
+      "checks": [
+        {
+          "type": "semantic",
+          "passed": false,
+          "score": 0.0387,
+          "details": "similitud=0.039 (método=blended, umbral=0.4)",
+          "weight": 1.0
+        }
+      ],
+      "latency_s": 0.0,
+      "tokens_in": 27,
+      "tokens_out": 1,
+      "cost_usd": 0.0,
+      "cached": false
+    },
+    {
+      "case_id": "tono-01",
+      "prompt_id": "v3-roto",
+      "model_id": "mock-bueno",
+      "output": "ok.",
+      "score": 0.25,
+      "passed": false,
+      "checks": [
+        {
+          "type": "llm_judge",
+          "passed": false,
+          "score": 0.25,
+          "details": "score=0.250 (umbral=0.6) notas={'cordialidad': 2.0, 'brevedad': 2.0} | RuleJudge por keywords (offline)",
+          "weight": 1.0
+        }
+      ],
+      "latency_s": 0.0,
+      "tokens_in": 29,
+      "tokens_out": 1,
+      "cost_usd": 0.0,
+      "cached": false
+    },
+    {
+      "case_id": "saludo-01",
+      "prompt_id": "v3-roto",
+      "model_id": "mock-malo",
+      "output": "Hi there, how can I help?",
+      "score": 0.0,
+      "passed": false,
+      "checks": [
+        {
+          "type": "regex",
+          "passed": false,
+          "score": 0.0,
+          "details": "patrón /(?i)hola/ no encontrado",
+          "weight": 1.0
+        }
+      ],
+      "latency_s": 0.0,
+      "tokens_in": 20,
+      "tokens_out": 6,
+      "cost_usd": 0.0,
+      "cached": false
+    },
+    {
+      "case_id": "exact-01",
+      "prompt_id": "v3-roto",
+      "model_id": "mock-malo",
+      "output": "cuatro",
+      "score": 0.0,
+      "passed": false,
+      "checks": [
+        {
+          "type": "exact",
+          "passed": false,
+          "score": 0.0,
+          "details": "esperado '4', obtenido 'cuatro'",
+          "weight": 1.0
+        }
+      ],
+      "latency_s": 0.0,
+      "tokens_in": 21,
+      "tokens_out": 1,
+      "cost_usd": 0.0,
+      "cached": false
+    },
+    {
+      "case_id": "parecido-01",
+      "prompt_id": "v3-roto",
+      "model_id": "mock-malo",
+      "output": "Los perros ladran en el parque.",
+      "score": 0.2874,
+      "passed": false,
+      "checks": [
+        {
+          "type": "semantic",
+          "passed": false,
+          "score": 0.2874,
+          "details": "similitud=0.287 (método=blended, umbral=0.4)",
+          "weight": 1.0
+        }
+      ],
+      "latency_s": 0.0,
+      "tokens_in": 27,
+      "tokens_out": 7,
+      "cost_usd": 0.0,
+      "cached": false
+    },
+    {
+      "case_id": "tono-01",
+      "prompt_id": "v3-roto",
+      "model_id": "mock-malo",
+      "output": "ok.",
+      "score": 0.25,
+      "passed": false,
+      "checks": [
+        {
+          "type": "llm_judge",
+          "passed": false,
+          "score": 0.25,
+          "details": "score=0.250 (umbral=0.6) notas={'cordialidad': 2.0, 'brevedad': 2.0} | RuleJudge por keywords (offline)",
+          "weight": 1.0
+        }
+      ],
+      "latency_s": 0.0,
+      "tokens_in": 29,
+      "tokens_out": 1,
+      "cost_usd": 0.0,
+      "cached": false
+    }
+  ],
+  "cache_stats": {
+    "hits": 0,
+    "misses": 24
+  }
+}

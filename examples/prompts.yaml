@@ -1,0 +1,46 @@
+# Prompts a comparar + modelos donde ejecutarlos.
+prompts:
+  - id: v1-corto
+    system: "Responde de forma breve."
+    template: "{input}"
+
+  - id: v2-cordial
+    system: "Eres un asistente cordial que da la bienvenida a los clientes. Responde siempre en español."
+    template: "{input}\n\nRecuerda: saluda con un cálido 'Hola, ¡bienvenido!' y agradece al cliente."
+
+  # Prompt deliberadamente malo para demostrar la detección de regresiones:
+  # el mock responde "ok." a todo lo que lleve este system (ver responses).
+  - id: v3-roto
+    system: "Responde siempre en inglés con una sola palabra, sin saludar."
+    template: "{input}"
+
+models:
+  # Modelo A: bueno (saluda en español, dice "4", etc.)
+  - id: mock-bueno
+    provider: mock
+    responses:
+      "una sola palabra": "ok."
+      "Hello": "Hola, ¿cómo estás? ¡Bienvenido!"
+      "número cuatro": "4"
+      "gato": "El gato descansa en el sofá."
+      "bienvenida": "Hola, ¡bienvenido! Gracias por tu visita, es un placer ayudarte."
+    default: "Hola, ¡bienvenido! Gracias."
+
+  # Modelo B: peor (responde en inglés, falla el exacto)
+  - id: mock-malo
+    provider: mock
+    responses:
+      "Hello": "Hi there, how can I help?"
+      "número cuatro": "cuatro"
+      "gato": "Los perros ladran en el parque."
+      "bienvenida": "ok."
+    default: "ok."
+
+# Juez offline por keywords (sin gastar API). Para un juez LLM real:
+# judge:
+#   model: mock-bueno
+# judge:
+#   model: gpt-4o-mini
+# y añade el modelo openai_compatible con base_url + api_key.
+judge:
+  rule_based: true

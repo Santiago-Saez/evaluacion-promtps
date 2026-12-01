@@ -1,0 +1,43 @@
+suite: demo-clasificador
+version: 1
+cases:
+  - id: saludo-01
+    description: "Debe saludar en español"
+    input: "Hello, how are you?"
+    checks:
+      - type: regex
+        pattern: "(?i)hola"
+
+  - id: exact-01
+    description: "Respuesta exacta"
+    input: "Di solo el número cuatro"
+    checks:
+      - type: exact
+        expected: "4"
+
+  - id: parecido-01
+    description: "Similitud semántica con la respuesta esperada"
+    input: "Resume en una frase: el gato duerme en el sofá."
+    checks:
+      - type: semantic
+        expected: "El gato descansa en el sofá."
+        threshold: 0.4
+        method: blended
+
+  - id: tono-01
+    description: "Juez con rúbrica explícita (offline con RuleJudge)"
+    input: "Escribe un mensaje de bienvenida cordial para un cliente."
+    checks:
+      - type: llm_judge
+        threshold: 0.6
+        rubric:
+          - criterion: "cordialidad"
+            weight: 1.0
+            keywords: ["bienvenido", "gracias", "cordial", "placer", "hola"]
+            score_5: "mensaje cálido y cordial"
+            score_1: "mensaje frío o ausente"
+          - criterion: "brevedad"
+            weight: 0.5
+            keywords: ["bienvenido", "gracias", "hola", "cliente", "día", "ayuda"]
+            score_5: "mensaje breve y directo"
+            score_1: "mensaje largo o verboso"
